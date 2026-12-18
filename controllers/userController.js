@@ -7,7 +7,7 @@ async function registerUser(req, res) {
         await registerUserService(userName, email, password, profilePicture);
         res.status(201).json("User Successfully Registered");
     } catch (error) {
-        res.status(400).json("Failed to register user, Error Message: " + error.message);
+        res.status(400).json("Failed to register user.");
     }
 }
 
@@ -18,13 +18,14 @@ async function loginUser(req, res) {
         const { email, password } = req.body;
         const user = await loginUserService(email, password);
         if (user) {
-            res.status(200).json(user);
+            const { _id, userName, email, profilePicture, createdAt, updatedAt } = user;
+            res.status(200).json({ _id, userName, email, profilePicture, createdAt, updatedAt });
         }
         else {
             res.status(401).json("Invalid Credentials");
         }
     } catch (error) {
-        res.status(400).json("Failed to login user, Error Message: " + error.message);
+        res.status(400).json("Failed to login user.");
     }
 }
 

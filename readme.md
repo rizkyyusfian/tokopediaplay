@@ -2,11 +2,24 @@
 
 The Tokopedia Play Backend API is a RESTful API server built using NodeJS with ExpressJS as a framework and MongoDB as a NoSQL database. This API server is made as a midterm assignment for GIGIH 3.0 Fullstack Track. It provides various endpoints to manage video thumbnail lists, product lists, comments, and the ability to submit comments for videos. This API Server is connected and used by this [Tokopedia Play React Clone](https://github.com/rizkyyusfian/tokopediaplay-react).
 
-## Deployment
+## Local showcase
 
-The application is deployed on **Railway** using [deploy-railway branch](https://github.com/rizkyyusfian/tokopediaplay/tree/deploy-railway). You can access the root endpoint app using the following link: [Root Endpoint](https://tokopediaplay.up.railway.app/).
+Pair this API with [the React interface](https://github.com/rizkyyusfian/tokopediaplay-react) on port 3102. Use Node 24 and a dedicated local MongoDB instance bound to 127.0.0.1 on port 27018. The following commands assume a fresh checkout. Keep any existing .env private and verify that it points to the local demo database.
 
-The online database is using MongoDB cloud service, MongoDB Atlas.
+```sh
+test -e .env || cp .env.example .env
+npm ci
+node demo.cjs
+node index.js
+```
+
+The optional seed script only accesses the local database and skips existing titles. Run this prototype on loopback with synthetic data only.
+
+The API listens on port 8000. The seed contains three sample videos with local illustrations. For bcrypt, use a compatible Node version and native compiler tools if no prebuilt binary is available.
+
+### Register a demo account
+
+POST JSON to `http://127.0.0.1:8000/register` with userName, email, password and profilePicture. Use a fictional name, a unique example.invalid email, a disposable password and a placeholder such as demo.png. Expect HTTP 201. The login route returns the profile. Guest comments and profile-based display names are demo features without server-side ownership enforcement.
 
 ## Database Structure
 
@@ -213,127 +226,13 @@ Submit a comment to specific videos based on video id
   ```
 
 ## POST /login
-Authenticate a user when logged in
-* **URL Params**  
-  None
-* **Data Params**  
-  ```
-  {
-    "email": string,
-    "password": string
-  }
-  ```
-* **Headers**  
-  Content-Type: application/json  
-* **Success Response:**  
-* **Code:** 200
-  
-  **Content:** 
-  ```
-    {
-    "_id": ObjectID,
-    "userName": string,
-    "email": string,
-    "password": string,
-    "profilePicture": string,
-    "createdAt": ISODate,
-    "updatedAt": ISODate
-  }
-  ``` 
 
-* **Error Response:**  
-* **Code:** 400
-
-  **Content:** 
-  ```
-  "Invalid Credential"
-  ```
+Send JSON containing the email and password used when registering a fictional account. Success returns HTTP 200 with profile fields only. Incorrect credentials return HTTP 401. This local demo does not issue a server session. Do not rely on browser state for authorization.
 
 ## GET /search
-Search video using a keyword
-* **URL Params**  
-  ```
-  {
-    key: q
-    value: keyword
-  }
-  ```
-* **Data Params**  
-  None
-* **Headers**  
-  Content-Type: application/json  
-* **Success Response:**  
-* **Code:** 200
-  
-  **Content:** 
-  ```
-  {
-    "videoList": [
-          {
-            "_id": string,
-            "imageThumbnailUrl": String
-            "videoUrl: String
-          },
-      ]
-  }
-  ``` 
 
-* **Error Response:**  
-* **Code:** 500
+Send a video title in the query parameter q, for example `GET /search?q=Kopi`. The matching videos are returned in videoList. Use the search box on the paired local UI to try this flow.
 
-  **Content:** 
-  ```
-  Failed to search video, Error Message: " + error.message
-  ```
+## Author
 
-## How to run locally
-To run the Tokopedia Play Backend API server locally, follow these steps:
-
-Clone the project. Make sure that you clone the **master** branch
-
-```
-  git clone https://github.com/rizkyyusfian/tokopediaplay.git
-```
-
-Go to the project directory
-
-```
-  cd tokopediaplay
-```
-
-Install dependencies
-
-```
-  npm install
-```
-
-Start the server
-
-```
-  npm start
-```
-
-The API server will start running at `http://localhost:8000`. Use the specified endpoints to interact with the API and retrieve video thumbnail lists, product lists, and comments.
-
-## Additional Notes
-The database used in this project can be found in the `database` folder. file consists of a JS file that can be used to insert video collection and JSON file of user and video collection.
-
-**List of user accounts used for login:**
-```
-email: windah@gmail.com
-password: windah123
-```
-
-```
-email: lisa@gmail.com
-password: lisa123
-```
-
-```
-email: sammy@gmail.com
-password: sammy123
-```
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
+Muhammad Rizky Yusfian Yusuf ([@rizkyyusfian](https://github.com/rizkyyusfian)). The [MIT license](LICENSE) covers original code. Third-party assets retain their own terms.
